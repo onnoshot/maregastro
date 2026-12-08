@@ -8,10 +8,9 @@ olmayan, "yalnızca yılbaşı yemeği" aramalarına cevap veren sayfa yok; küm
 Yalnızca doğrulanmış bilgiler:
 - Mare Gastro yılbaşı duyurusu (outputs/mare-yilbasi-2027/src/build.py): 31 Aralık, menü, sınırsız içecek
   (Tekirdağ Altın Serisi rakı, kırmızı/beyaz şarap), meyve tabağı + çerez, "diğer alkollü içecekler ücrete tabidir",
-  sınırlı masa. Fiyat, başlangıç saati ve müzik programı DUYURULMADI — yazılmaz, "rezervasyonda" denir.
-- Didi Otel yılbaşı kampanyası (outputs/didi-yilbasi-2027/src/build.py): 2 gece fiyatına 3 gece, kahvaltı dahil,
-  3 gece Superior 20.000 / Junior Suit 25.000 / King Suit 35.000 TL. Geçerli geceler görseller arasında farklı
-  (30 Aralık–1 Ocak / 31 Aralık–2 Ocak) olduğu için yazılmaz.
+  sınırlı masa. Fiyat kişi başı 7.500 TL (kullanıcı 2026-12-08). Başlangıç saati ve müzik programı DUYURULMADI — yazılmaz.
+- Didi Otel yılbaşı kampanyası (kullanıcı teyidi 2026-12-08): 2 gece fiyatına 3 gece, kahvaltı dahil,
+  31 Aralık, 1 ve 2 Ocak geceleri; 3 gece Superior 20.000 / Junior Suit 25.000 / King Suit 35.000 TL.
 - Rakip programları: nghotels.com.tr (resmi), yilbasiprogramlari.com, haberlisin.com (12.11.2026) — kaynak linkli.
 - İklim: MGM Sakarya resmi istatistikleri (1951–2025).
 - Mare kuralları: akşam çocuk kabul edilmez (çocuklar 15:00'e kadar), Salı–Pazar 09:00–00:00, mutfak 23:00,
@@ -68,21 +67,22 @@ MENU_TABLE = table(["Aşama", "Tabaklar"], [
     ["Tatlı", "Kabak Tatlısı (tahin, ceviz, kaymak)"],
     ["Sınırsız içecek", "Tekirdağ Altın Serisi rakı, kırmızı şarap, beyaz şarap"],
     ["Yemekten sonra", "Meyve tabağı ve çerez servisi"],
+    ["Fiyat", "Kişi başı 7.500 TL"],
 ])
-FIYAT_NOT = ("Kişi başı ücret, başlangıç saati ve gecenin programı duyuru görsellerinde yer almıyor; bu bilgileri restoran "
-             "rezervasyon sırasında paylaşıyor. Rezervasyon hattı: %s (%s)." % (L("tel:+905323540888", TEL), ext(WA, "WhatsApp")))
-DIDI_KAMPANYA = table(["Oda", "Öne çıkan özellik", "3 gece, 2 kişi"], [
+FIYAT_NOT = ("Yılbaşı menüsü <strong>kişi başı 7.500 TL</strong>; sınırsız rakı ve şarap bu ücrete dahil. Başlangıç saatini ve gecenin "
+             "programını restoran rezervasyon sırasında paylaşıyor. Rezervasyon hattı: %s (%s)." % (L("tel:+905323540888", TEL), ext(WA, "WhatsApp")))
+DIDI_KAMPANYA = table(["Oda", "Öne çıkan özellik", "3 gece (31 Aralık–2 Ocak), 2 kişi"], [
     ["Superior Oda", "Çift kişilik yatak, Fransız balkon", "20.000 TL"],
     ["Junior Suit", "King yatak, şömine, oturma köşesi", "25.000 TL"],
     ["King Suit", "King yatak, şömine, oda içi jakuzi", "35.000 TL"],
 ])
 DIDI_NOT = ("Tablodaki rakamlar Didi Otel'in Aralık 2026'da duyurduğu <strong>“2 Gece Fiyatına 3 Gece”</strong> yılbaşı konaklama "
-            "kampanyasına ait ve kahvaltı dahil. Kampanyanın geçerli olduğu geceleri ve müsaitliği %s ya da %s üzerinden teyit edin."
+            "kampanyasına ait ve kahvaltı dahil; kampanya <strong>31 Aralık, 1 Ocak ve 2 Ocak geceleri</strong> için geçerli. Müsaitlik ve rezervasyon için %s ya da %s."
             % (ext(DIDIW, "sapancadidiotel.com"), ext(DIDIWA, "Didi Otel WhatsApp hattı (0533 135 08 88)")))
-DIDI_KISA = ("Aynı bahçedeki %s yılbaşı için <strong>2 gece fiyatına 3 gece</strong> kampanyası duyurdu: kahvaltı dahil 3 gece, "
+DIDI_KISA = ("Aynı bahçedeki %s yılbaşı için <strong>2 gece fiyatına 3 gece</strong> kampanyası duyurdu: 31 Aralık, 1 ve 2 Ocak geceleri, kahvaltı dahil 3 gece, "
              "2 kişi için 20.000 TL'den başlıyor; Junior Suit ve King Suit odalarda şömine var." % ext(DIDIW, "Didi Otel"))
 RAKIP_TABLE = table(["Mekan", "Tür", "Duyurulan program", "Konaklama şartı", "Duyurulan fiyat"], [
-    ["Mare Gastro (Didi Otel bahçesi)", "Fine dining restoran", "4 aşamalı yılbaşı menüsü, sınırsız rakı ve şarap", "Yok; isteyen Didi Otel'de kalır", "Rezervasyonda paylaşılıyor"],
+    ["Mare Gastro (Didi Otel bahçesi)", "Fine dining restoran", "4 aşamalı yılbaşı menüsü, sınırsız rakı ve şarap", "Yok; isteyen Didi Otel'de kalır", "Kişi başı 7.500 TL (yalnızca yemek ve içecek)"],
     ["NG Sapanca", "Otel", "Grup Karnaval ile gala (20:00–00:00), limitsiz yerli içecek; 12 yaş ve üzeri", "Var, 3 gece", "Çift kişilik odada kişi başı 50.000 TL'den başlayan"],
     ["NG Enjoy Sapanca", "Otel", "Muazzez Ersoy konseri ve gala yemeği", "Konaklamalı paket", "3 gece 100–276 bin TL (habere göre)"],
     ["Elite World Grand Sapanca", "Otel", "Derya Bedavacı konseri, limitsiz içecekli gala; salona 13 yaş altı alınmıyor", "Var, oda rezervasyonu şart", "Ortalama 200 bin TL bandı (habere göre)"],
@@ -107,7 +107,7 @@ YILBASI_POSTS = [
  "title": "Sapanca Yılbaşı Mekanları 2027: Otel, Bungalov, Restoran",
  "desc": "Sapanca'da 2027 yılbaşı nerede kutlanır? Otel galaları, bungalov paketleri ve konaklama şartı olmayan restoran seçeneği tek tabloda; fiyat ve koşullar.",
  "kw": "sapanca yılbaşı mekanları, sapanca yılbaşı 2027, sapanca yılbaşı programları, sapanca yılbaşı otelleri, sapanca yılbaşı restoran, sapanca'da yılbaşı nerede kutlanır",
- "lead": "<strong>Kısa cevap:</strong> Sapanca'da 2027 yılbaşı için üç tür seçenek var: sanatçılı otel galaları (çoğu 3 gece konaklama şartlı), bungalov paketleri ve konaklama şartı olmayan restoran sofraları. 8 Aralık 2026 itibarıyla duyurulan otel paketleri kişi başı 50.000 TL'den başlıyor. Yalnızca yılbaşı yemeği arayanlar için Didi Otel bahçesindeki Mare Gastro, 31 Aralık'ta 4 aşamalı menü ve sınırsız rakı-şarap sunuyor.",
+ "lead": "<strong>Kısa cevap:</strong> Sapanca'da 2027 yılbaşı için üç tür seçenek var: sanatçılı otel galaları (çoğu 3 gece konaklama şartlı), bungalov paketleri ve konaklama şartı olmayan restoran sofraları. 8 Aralık 2026 itibarıyla duyurulan otel paketleri kişi başı 50.000 TL'den başlıyor. Yalnızca yılbaşı yemeği arayanlar için Didi Otel bahçesindeki Mare Gastro, 31 Aralık'ta 4 aşamalı menü ve sınırsız rakı-şarabı kişi başı 7.500 TL'ye sunuyor.",
  "body": [
   ("Sapanca'da 2027 Yılbaşı Programları: Karşılaştırma Tablosu",
    ["31 Aralık 2026 Perşembe gecesi için Sapanca'da duyurulan programları tür, içerik, konaklama şartı ve fiyat açısından yan yana koyduk. Amaç bir sıralama yapmak değil; hangi seçeneğin hangi beklentiye uyduğunu göstermek.",
@@ -150,7 +150,7 @@ YILBASI_POSTS = [
   ("Sapanca'da konaklama yapmadan yılbaşı yemeğine gidilebilir mi?", "Evet. Mare Gastro bir restoran olduğu için yılbaşı sofrası konaklama şartına bağlı değil; isteyenler aynı bahçedeki Didi Otel'de ayrıca oda ayırtabiliyor."),
   ("Sapanca yılbaşı otel paketleri ne kadar?", "8 Aralık 2026'da yayımlanan bilgilere göre NG Sapanca'da 3 gecelik paket çift kişilik odada kişi başı 50.000 TL'den başlıyor; Tree Home bungalovları 3 gece 60.000–80.000 TL; habere göre NG Enjoy'da 3 gece 100–276 bin TL arasında."),
   ("Mare Gastro yılbaşı menüsünde neler var?", "Altı başlangıç (Havuç Tarator, Humus, Pancar Borani, Girit Ezme, Köz Kırmızı Biber, Roka Salata), üç ara sıcak (Patates Terin, Yaprak Ciğer, Dana Kuyruk Mantı), Yavaş Pişmiş Kuzu Tandır ve Kabak Tatlısı; sınırsız Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap."),
-  ("Didi Otel'in yılbaşı kampanyası nedir?", "Didi Otel Aralık 2026'da 2 gece fiyatına 3 gece kampanyası duyurdu: kahvaltı dahil 3 gece, 2 kişi için Superior Oda 20.000 TL, Junior Suit 25.000 TL, King Suit 35.000 TL. Geçerli geceleri otelden teyit edin."),
+  ("Didi Otel'in yılbaşı kampanyası nedir?", "Didi Otel Aralık 2026'da 2 gece fiyatına 3 gece kampanyası duyurdu: kahvaltı dahil 3 gece, 2 kişi için Superior Oda 20.000 TL, Junior Suit 25.000 TL, King Suit 35.000 TL. Kampanya 31 Aralık, 1 ve 2 Ocak geceleri için geçerli."),
   ("Yılbaşı için ne zaman rezervasyon yapılmalı?", "Mare Gastro'da masa sayısı sınırlı; Sapanca'da oteller de yılbaşında erken doluyor. Karar verdiğiniz gün rezervasyon yapmanız önerilir."),
  ],
  "rel": ["mare-gastro-yilbasi-menusu-2027", "sapanca-konaklamasiz-yilbasi-yemegi", "sapanca-yilbasi-konaklama-ve-yemek"],
@@ -162,9 +162,9 @@ YILBASI_POSTS = [
  "img": "mare-k-yilbasi-kutlama-sofrasi.jpg", "alt": "Mare Gastro yılbaşı menüsü: kuzu tandır, mezeler ve kadeh tokuşturan iki kişi",
  "h1": "Mare Gastro <em>Yılbaşı Menüsü</em> 2027: Tabak Tabak 31 Aralık",
  "title": "Mare Gastro Yılbaşı Menüsü 2027 | Sapanca 31 Aralık",
- "desc": "Mare Gastro 2027 yılbaşı menüsü: 6 başlangıç, 3 ara sıcak, yavaş pişmiş kuzu tandır, kabak tatlısı; sınırsız rakı ve şarap. Sapanca'da 31 Aralık sofrası.",
+ "desc": "Mare Gastro 2027 yılbaşı menüsü kişi başı 7.500 TL: 6 başlangıç, 3 ara sıcak, kuzu tandır, kabak tatlısı; sınırsız rakı ve şarap. Sapanca, 31 Aralık.",
  "kw": "mare gastro yılbaşı menüsü, sapanca yılbaşı menüsü, yılbaşı menüsü 2027, sapanca yılbaşı yemeği, yılbaşı fix menü sapanca, 31 aralık sapanca restoran",
- "lead": "<strong>Kısa cevap:</strong> Mare Gastro'nun 31 Aralık 2026 yılbaşı menüsü dört aşamadan oluşuyor: altı başlangıç, üç ara sıcak, ana yemekte Mare usulü keşkekle yavaş pişmiş kuzu tandır ve tatlıda kabak tatlısı. Tekirdağ Altın Serisi rakı ile kırmızı ve beyaz şarap sınırsız; yemekten sonra meyve tabağı ve çerez geliyor. Masa sayısı sınırlı.",
+ "lead": "<strong>Kısa cevap:</strong> Mare Gastro'nun 31 Aralık 2026 yılbaşı menüsü dört aşamadan oluşuyor: altı başlangıç, üç ara sıcak, ana yemekte Mare usulü keşkekle yavaş pişmiş kuzu tandır ve tatlıda kabak tatlısı. Tekirdağ Altın Serisi rakı ile kırmızı ve beyaz şarap sınırsız; yemekten sonra meyve tabağı ve çerez geliyor. Fiyat kişi başı 7.500 TL; masa sayısı sınırlı.",
  "body": [
   ("Mare Gastro 2027 Yılbaşı Menüsünde Neler Var?",
    ["Yılbaşı gecesinin menüsü, Mare Gastro'nun yıl boyu sevilen tabaklarından kuruldu: paylaşılan mezeler, sıcak ara tabaklar ve uzun pişen bir et. Tamamı tek tabloda:",
@@ -211,7 +211,7 @@ YILBASI_POSTS = [
  "faq": [
   ("Mare Gastro yılbaşı menüsünde neler var?", "Başlangıçta Havuç Tarator, Humus, Pancar Borani, Girit Ezme, Köz Kırmızı Biber ve Roka Salata; ara sıcakta Patates Terin, Yaprak Ciğer ve Dana Kuyruk Mantı; ana yemekte Mare usulü keşkekle Yavaş Pişmiş Kuzu Tandır; tatlıda Kabak Tatlısı var."),
   ("Mare Gastro yılbaşında içecekler dahil mi?", "Tekirdağ Altın Serisi rakı, kırmızı şarap ve beyaz şarap sınırsız. Duyuruya göre diğer alkollü içecekler ücrete tabi."),
-  ("Mare Gastro yılbaşı menüsü kaç lira?", "Kişi başı ücret duyuru görsellerinde yer almıyor; restoran rezervasyon sırasında paylaşıyor. Bilgi için +90 532 354 08 88 numarasını arayabilir ya da WhatsApp'tan yazabilirsiniz."),
+  ("Mare Gastro yılbaşı menüsü kaç lira?", "Mare Gastro 2027 yılbaşı menüsü kişi başı 7.500 TL. Ücrete 4 aşamalı menü, sınırsız Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap ile yemek sonrası meyve tabağı ve çerez dahil. Rezervasyon: +90 532 354 08 88."),
   ("Yılbaşı yemeği için konaklama şart mı?", "Hayır. Mare Gastro bir restoran; yılbaşı sofrası konaklama şartına bağlı değil. Konaklamak isteyenler aynı bahçedeki Didi Otel'den ayrıca oda ayırtabiliyor."),
   ("Yılbaşı gecesi çocuk kabul ediliyor mu?", "Mare Gastro akşam servisinde çocuk misafir kabul etmiyor; çocuklar yalnızca kahvaltı saatlerinde, 15:00'e kadar ağırlanıyor."),
   ("Mare Gastro yılbaşı rezervasyonu nasıl yapılır?", "+90 532 354 08 88 numaralı telefondan, WhatsApp'tan ya da maregastro.com'daki rezervasyon formundan. Masa sayısı sınırlı olduğu için erken yazmanız önerilir."),
@@ -227,7 +227,7 @@ YILBASI_POSTS = [
  "title": "Sapanca'da Konaklamasız Yılbaşı Yemeği (Sadece Akşam)",
  "desc": "Sapanca'da otel paketi almadan yılbaşı yemeği nerede yenir? Konaklama şartı olmayan restoran seçeneği, menü, sınırsız içecek ve dönüş planı.",
  "kw": "sapanca konaklamasız yılbaşı, sapanca yılbaşı yemeği, sapanca yılbaşı restoran, sadece yılbaşı yemeği sapanca, sakarya yılbaşı yemeği, günübirlik yılbaşı sapanca",
- "lead": "<strong>Kısa cevap:</strong> Sapanca'da duyurulan 2027 yılbaşı programlarının çoğu 3 gecelik konaklama paketine bağlı. Otel paketi almadan yalnızca 31 Aralık akşamı yemeğe gelmek isteyenler için Didi Otel bahçesindeki Mare Gastro, konaklama şartı olmayan bir yılbaşı sofrası kuruyor: 4 aşamalı menü, sınırsız rakı ve şarap, sınırlı sayıda masa.",
+ "lead": "<strong>Kısa cevap:</strong> Sapanca'da duyurulan 2027 yılbaşı programlarının çoğu 3 gecelik konaklama paketine bağlı. Otel paketi almadan yalnızca 31 Aralık akşamı yemeğe gelmek isteyenler için Didi Otel bahçesindeki Mare Gastro, konaklama şartı olmayan bir yılbaşı sofrası kuruyor: 4 aşamalı menü, sınırsız rakı ve şarap, kişi başı 7.500 TL, sınırlı sayıda masa.",
  "body": [
   ("Sapanca'da Otel Paketi Almadan Yılbaşı Yemeği Yenir mi?",
    ["Evet, ama seçenek az. 8 Aralık 2026'da taradığımız yılbaşı listelerinde Sapanca'daki programların neredeyse tamamı “konaklamalı paket” olarak geçiyor; gala yemeğine katılmak için oda ya da bungalov rezervasyonu gerekiyor.",
@@ -265,7 +265,7 @@ YILBASI_POSTS = [
     COCUK]),
   ("Rezervasyon Yaparken Sorulacaklar",
    [ul([
-     "Kişi başı ücret ve ön ödeme koşulu",
+     "Ön ödeme ve iptal koşulu",
      "Başlangıç saati ve gecenin programı",
      "Masanın yeri (salon içi, cam kenarı)",
      "Menüdeki tabaklarla ilgili alerji ya da diyet durumunuz",
@@ -276,7 +276,7 @@ YILBASI_POSTS = [
  "faq": [
   ("Sapanca'da konaklama yapmadan yılbaşı yemeğine gidilir mi?", "Evet. Didi Otel bahçesindeki Mare Gastro'nun 31 Aralık yılbaşı sofrası konaklama şartına bağlı değil; yalnızca akşam yemeği için rezervasyon yapılabiliyor."),
   ("Sapanca otellerindeki yılbaşı galalarına dışarıdan katılmak mümkün mü?", "Duyurulan programların çoğu konaklamalı paket olarak satılıyor ve gala için oda rezervasyonu isteniyor. Dışarıdan katılım olup olmadığını ilgili otelden teyit etmek gerekir."),
-  ("Mare Gastro yılbaşı sofrasında neler dahil?", "4 aşamalı menü (6 başlangıç, 3 ara sıcak, yavaş pişmiş kuzu tandır, kabak tatlısı), sınırsız Tekirdağ Altın Serisi rakı ile kırmızı ve beyaz şarap, yemek sonrası meyve tabağı ve çerez."),
+  ("Mare Gastro yılbaşı sofrasında neler dahil?", "Kişi başı 7.500 TL'lik ücrete 4 aşamalı menü (6 başlangıç, 3 ara sıcak, yavaş pişmiş kuzu tandır, kabak tatlısı), sınırsız Tekirdağ Altın Serisi rakı ile kırmızı ve beyaz şarap, yemek sonrası meyve tabağı ve çerez dahil."),
   ("Yılbaşı yemeğinden sonra Sapanca'da nerede kalınır?", "Mare Gastro, Didi Otel'in bahçesinde. Otel yılbaşı için 2 gece fiyatına 3 gece kampanyası duyurdu; kahvaltı dahil 3 gece 2 kişi için 20.000 TL'den başlıyor."),
   ("Mare Gastro'da otopark var mı?", "Evet, ücretsiz otopark ve vale hizmeti var."),
  ],
@@ -349,7 +349,7 @@ YILBASI_POSTS = [
  "title": "Sevgiliyle Yılbaşı: Sapanca'da Romantik 31 Aralık Planı",
  "desc": "Sevgiliyle yılbaşı nerede geçirilir? Sapanca'da iki kişilik plan: şömineli oda, gölün hemen yanında yılbaşı sofrası, sınırsız şarap ve 1 Ocak kahvaltısı.",
  "kw": "sevgiliyle yılbaşı, sevgiliyle yılbaşı nerede geçirilir, romantik yılbaşı, çiftler için yılbaşı, sapanca romantik yılbaşı, yılbaşı kaçamağı sevgiliyle",
- "lead": "<strong>Kısa cevap:</strong> Sevgiliyle yılbaşı için kalabalık bir gala yerine iki kişilik bir sofra ve yürüme mesafesinde bir oda en rahat plan. Sapanca'da bu ikisi aynı bahçede: Didi Otel'de şömineli bir suit, Mare Gastro'da 4 aşamalı yılbaşı menüsü ve sınırsız şarap. İstanbul'dan yaklaşık 1,5 saat.",
+ "lead": "<strong>Kısa cevap:</strong> Sevgiliyle yılbaşı için kalabalık bir gala yerine iki kişilik bir sofra ve yürüme mesafesinde bir oda en rahat plan. Sapanca'da bu ikisi aynı bahçede: Didi Otel'de şömineli bir suit, Mare Gastro'da kişi başı 7.500 TL'ye 4 aşamalı yılbaşı menüsü ve sınırsız şarap. İstanbul'dan yaklaşık 1,5 saat.",
  "body": [
   ("Sevgiliyle Yılbaşı Nerede Geçirilir? Üç Model",
    [table(["Model", "Artısı", "Eksisi"], [
@@ -475,7 +475,7 @@ YILBASI_POSTS = [
  "title": "Sapanca Yılbaşı Konaklaması: Didi Otel ve Mare Gastro",
  "desc": "Sapanca'da yılbaşında nerede kalınır? Didi Otel'in 2 gece fiyatına 3 gece kampanyası, şömineli suitler, otel-bungalov karşılaştırması ve bahçedeki yılbaşı sofrası.",
  "kw": "sapanca yılbaşı konaklama, sapanca yılbaşı otel, sapanca yılbaşı otelleri 2027, didi otel yılbaşı, sapanca şömineli otel, sapanca yılbaşı bungalov, sapanca yılbaşı otel fiyatları",
- "lead": "<strong>Kısa cevap:</strong> Sapanca'da yılbaşı konaklaması için üç yol var: galalı büyük oteller, bungalovlar ve butik oteller. Didi Otel, yılbaşı için 2 gece fiyatına 3 gece kampanyası duyurdu: kahvaltı dahil 3 gece, 2 kişi için 20.000 TL'den başlıyor; Junior Suit ve King Suit şömineli. Yılbaşı yemeği için otelin bahçesindeki Mare Gastro'ya yürüyorsunuz.",
+ "lead": "<strong>Kısa cevap:</strong> Sapanca'da yılbaşı konaklaması için üç yol var: galalı büyük oteller, bungalovlar ve butik oteller. Didi Otel, yılbaşı için 2 gece fiyatına 3 gece kampanyası duyurdu: kahvaltı dahil 3 gece, 2 kişi için 20.000 TL'den başlıyor; Junior Suit ve King Suit şömineli. Yılbaşı yemeği için otelin bahçesindeki Mare Gastro'ya yürüyorsunuz; menü kişi başı 7.500 TL.",
  "body": [
   ("Didi Otel Yılbaşı Kampanyası: 2 Gece Fiyatına 3 Gece",
    ["Didi Otel, Sapanca Gölü'nün hemen yanında, Kırkpınar'da; Mare Gastro'nun da içinde yer aldığı bahçesi ve havuzuyla bilinen bir otel. Aralık 2026'da duyurduğu yılbaşı kampanyasında üç oda tipi var ve fiyat oda başına, iki kişi için:",
@@ -492,7 +492,7 @@ YILBASI_POSTS = [
      ["Tree Home Sapanca", "3 gece bungalov", "60.000 / 70.000 / 80.000 TL (bungalov tipine göre)", "Kahvaltı, yılbaşı akşam yemeği, sahne programı"],
      ["NG Enjoy Sapanca", "3 gece", "100–276 bin TL (habere göre, oda tipine göre)", "Gala yemeği ve Muazzez Ersoy konseri"],
     ]),
-    "Karşılaştırırken dikkat: galalı otellerde yılbaşı yemeği ve sahne programı fiyatın içinde; Didi Otel'de fiyat konaklama ve kahvaltıyı kapsıyor, yılbaşı yemeği Mare Gastro'dan ayrıca rezerve ediliyor. " + RAKIP_KAYNAK]),
+    "Karşılaştırırken dikkat: galalı otellerde yılbaşı yemeği ve sahne programı fiyatın içinde; Didi Otel'de fiyat konaklama ve kahvaltıyı kapsıyor, yılbaşı yemeği Mare Gastro'dan ayrıca rezerve ediliyor (kişi başı 7.500 TL). İkisi birlikte, Superior Oda ile iki kişi için toplam 35.000 TL ediyor. " + RAKIP_KAYNAK]),
   ("Otel mi, Bungalov mu? Yılbaşı İçin Karşılaştırma",
    [table(["Kriter", "Butik otel (Didi Otel)", "Bungalov", "Büyük otel galası"], [
      ["Yemek", "Bahçede fine dining restoran", "Çoğunlukla kendiniz ya da paket yemeği", "Gala salonu"],
@@ -520,7 +520,7 @@ YILBASI_POSTS = [
  ],
  "faq": [
   ("Sapanca'da yılbaşında nerede kalınır?", "Galalı büyük oteller, bungalovlar ve butik oteller arasından seçebilirsiniz. Gölün hemen yanındaki Didi Otel yılbaşı için 2 gece fiyatına 3 gece kampanyası sunuyor ve bahçesinde Mare Gastro restoranı var."),
-  ("Didi Otel yılbaşı fiyatları ne kadar?", "Aralık 2026'da duyurulan kampanyaya göre kahvaltı dahil 3 gece, 2 kişi için Superior Oda 20.000 TL, Junior Suit 25.000 TL, King Suit 35.000 TL. Geçerli geceleri ve müsaitliği otelden teyit edin."),
+  ("Didi Otel yılbaşı fiyatları ne kadar?", "Aralık 2026'da duyurulan kampanyaya göre kahvaltı dahil 3 gece, 2 kişi için Superior Oda 20.000 TL, Junior Suit 25.000 TL, King Suit 35.000 TL. Kampanya 31 Aralık, 1 ve 2 Ocak geceleri için geçerli."),
   ("Didi Otel'de şömineli oda var mı?", "Evet. Junior Suit ve King Suit odalarda şömine var; King Suit'te oda içi jakuzi de bulunuyor."),
   ("Didi Otel'de yılbaşı yemeği fiyata dahil mi?", "Kampanya fiyatı konaklama ve kahvaltıyı kapsıyor. Yılbaşı yemeği otelin bahçesindeki Mare Gastro'da ve ayrıca rezerve ediliyor."),
   ("Sapanca'da yılbaşı için otel mi bungalov mu?", "Mahremiyet önceliğinizse bungalov; yemek, servis ve ısınmanın hazır olmasını istiyorsanız otel daha rahat. Didi Otel'de şömineli suitler iki seçeneğin ortasında duruyor."),
@@ -581,8 +581,8 @@ YILBASI_POSTS = [
     "Gölün hemen yanında kahvaltı için %s." % L(P("sapanca-gol-manzarali-kahvalti"), "kahvaltı rehberimize bakabilirsiniz")]),
   ("Bütçe: Üç Gecelik Tatilin Kalemleri",
    [table(["Kalem", "Not"], [
-     ["Konaklama", "Didi Otel kampanyası: 3 gece, 2 kişi, kahvaltı dahil 20.000 TL'den başlıyor"],
-     ["Yılbaşı yemeği", "Mare Gastro kişi başı ücreti rezervasyonda paylaşıyor"],
+     ["Konaklama", "Didi Otel kampanyası: 31 Aralık, 1 ve 2 Ocak geceleri, 2 kişi, kahvaltı dahil 20.000 TL'den başlıyor"],
+     ["Yılbaşı yemeği", "Mare Gastro: kişi başı 7.500 TL, sınırsız rakı ve şarap dahil"],
      ["Diğer akşam yemekleri", "À la carte; güncel fiyatlar dijital menüde"],
      ["Ulaşım", "İstanbul–Sapanca gidiş-dönüş yaklaşık 260 km; otoyol ve köprü geçişleri"],
      ["Kartepe", "Otopark ve teleferik ücretleri tesiste"],
@@ -720,8 +720,8 @@ HUB_UPDATE = {
  "slug": "sapanca-yilbasi-yemegi", "updated": DATE, "read": "7 dk",
  "img": "mare-k-yilbasi-kutlama-sofrasi.jpg", "alt": "Mare Gastro yılbaşı sofrası — Sapanca'da yılbaşı yemeği",
  "title": "Sapanca'da Yılbaşı Yemeği 2027: Menü ve Rezervasyon",
- "desc": "Sapanca'da yılbaşı yemeği nerede yenir? Mare Gastro'nun 31 Aralık 2026 menüsü açıklandı: 4 aşama, sınırsız rakı ve şarap, sınırlı masa. Konaklama şartı yok.",
- "lead": "<strong>Kısa cevap:</strong> Sapanca'da yılbaşı yemeği için konaklama şartı olmayan seçenek, Didi Otel bahçesindeki Mare Gastro. 31 Aralık 2026 menüsü açıklandı: altı başlangıç, üç ara sıcak, yavaş pişmiş kuzu tandır ve kabak tatlısı; Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap sınırsız. Masa sayısı sınırlı.",
+ "desc": "Sapanca'da yılbaşı yemeği nerede yenir? Mare Gastro 31 Aralık 2026 menüsü: 4 aşama, sınırsız rakı ve şarap, kişi başı 7.500 TL. Konaklama şartı yok.",
+ "lead": "<strong>Kısa cevap:</strong> Sapanca'da yılbaşı yemeği için konaklama şartı olmayan seçenek, Didi Otel bahçesindeki Mare Gastro. 31 Aralık 2026 menüsü açıklandı: altı başlangıç, üç ara sıcak, yavaş pişmiş kuzu tandır ve kabak tatlısı; Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap sınırsız. Kişi başı 7.500 TL; masa sayısı sınırlı.",
  "insert_top": [
   ("2027 Yılbaşı Menüsü Açıklandı",
    [MENU_TABLE,
@@ -732,7 +732,7 @@ HUB_UPDATE = {
     DIDI_KISA + " Ayrıntılar %s." % L(P("sapanca-yilbasi-konaklama-ve-yemek"), "yılbaşı konaklaması yazımızda")]),
  ],
  "faq_replace": {
-  "Yeni yıl menüsü hakkında nasıl bilgi alırım?": "2027 yılbaşı menüsü açıklandı: 6 başlangıç, 3 ara sıcak, yavaş pişmiş kuzu tandır ve kabak tatlısı; Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap sınırsız. Kişi başı ücret ve saat bilgisi için +90 532 354 08 88 numarasından ya da WhatsApp'tan bilgi alabilirsiniz.",
+  "Yeni yıl menüsü hakkında nasıl bilgi alırım?": "2027 yılbaşı menüsü açıklandı: 6 başlangıç, 3 ara sıcak, yavaş pişmiş kuzu tandır ve kabak tatlısı; Tekirdağ Altın Serisi rakı, kırmızı ve beyaz şarap sınırsız. Kişi başı 7.500 TL. Saat bilgisi ve rezervasyon için +90 532 354 08 88 numarasını arayabilir ya da WhatsApp'tan yazabilirsiniz.",
   "Yılbaşında Sapanca'da konaklama var mı?": "Mare Gastro, Didi Otel'in bahçesinde. Otel yılbaşı için 2 gece fiyatına 3 gece kampanyası duyurdu; kahvaltı dahil 3 gece 2 kişi için 20.000 TL'den başlıyor. Yılbaşı yemeği için konaklama şart değil.",
  },
  "rel": ["mare-gastro-yilbasi-menusu-2027", "sapanca-yilbasi-mekanlari-2027", "sapanca-konaklamasiz-yilbasi-yemegi"],
@@ -758,8 +758,8 @@ _EXTRA = {
     table(["Senaryo", "Ödenen", "Duyurulan fiyat"], [
      ["Galalı otel paketi (örnek: NG Sapanca)", "3 gece konaklama, yarım pansiyon, gala, limitsiz yerli içecek", "Kişi başı 50.000 TL'den, iki kişi 100.000 TL'den başlıyor"],
      ["Bungalov paketi (örnek: Tree Home 1+1)", "3 gece bungalov, kahvaltı, yılbaşı akşam yemeği, program", "60.000 TL"],
-     ["Yalnızca yılbaşı yemeği (Mare Gastro)", "4 aşamalı menü, sınırsız rakı ve şarap", "Rezervasyonda paylaşılıyor"],
-     ["Yemek + ayrı konaklama (Mare Gastro + Didi Otel)", "Yukarıdaki sofra ve kahvaltı dahil 3 gece", "Sofra ücreti + 20.000 TL'den başlayan oda"],
+     ["Yalnızca yılbaşı yemeği (Mare Gastro)", "4 aşamalı menü, sınırsız rakı ve şarap", "Kişi başı 7.500 TL, iki kişi 15.000 TL"],
+     ["Yemek + ayrı konaklama (Mare Gastro + Didi Otel)", "Yukarıdaki sofra ve kahvaltı dahil 3 gece", "İki kişi toplam 35.000 TL'den başlıyor (15.000 TL sofra + 20.000 TL oda)"],
     ]),
     RAKIP_KAYNAK,
     "Sonuç: üç gece kalmayacaksanız ya da sahne programı önceliğiniz değilse, paketin içindeki kalemlerin çoğuna para ödememiş olursunuz."]),
@@ -768,11 +768,12 @@ _EXTRA = {
   ("İki Kişilik Yılbaşı Bütçesi Nasıl Kurulur?",
    [table(["Kalem", "Ne bilmeniz gerekir"], [
      ["Konaklama", "Didi Otel kampanyası: 3 gece, 2 kişi, kahvaltı dahil Superior 20.000 TL, Junior Suit 25.000 TL, King Suit 35.000 TL"],
-     ["Yılbaşı yemeği", "Kişi başı ücret rezervasyonda paylaşılıyor; rakı ve şarap ücrete dahil"],
+     ["Yılbaşı yemeği", "Kişi başı 7.500 TL, iki kişi 15.000 TL; rakı ve şarap ücrete dahil"],
      ["Ek içecekler", "Köpüklü şarap ya da kokteyl isterseniz ayrıca ücretlendiriliyor"],
      ["Ulaşım", "İstanbul'dan gidiş-dönüş yaklaşık 260 km"],
+     ["Toplam (Superior Oda ile)", "İki kişi için 35.000 TL: 3 gece konaklama, kahvaltılar ve yılbaşı sofrası"],
     ]),
-    "Karşılaştırma için: Sapanca'da duyurulan galalı otel paketleri üç gece için kişi başı 50.000 TL'den başlıyor. Tüm seçenekler %s." % L(P("sapanca-yilbasi-mekanlari-2027"), "yılbaşı mekanları 2027 rehberimizde")]),
+    "Karşılaştırma için: Sapanca'da duyurulan galalı otel paketleri üç gece için kişi başı 50.000 TL'den, yani iki kişi için 100.000 TL'den başlıyor. Tüm seçenekler %s." % L(P("sapanca-yilbasi-mekanlari-2027"), "yılbaşı mekanları 2027 rehberimizde")]),
  ]),
  "sapanca-yilbasinda-kar-yagar-mi": (3, [
   ("Kar İçin Kartepe'de mi, Sapanca'da mı Kalmalı?",
