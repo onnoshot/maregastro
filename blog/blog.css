@@ -264,3 +264,7 @@ a:hover{color:var(--amber)}
 /* 2026-11-07: dikey şef portresi */
 .bbody-fig.bfig-portrait{max-width:440px;margin-left:auto;margin-right:auto}
 .bbody-fig.bfig-portrait img{aspect-ratio:720/1084;height:auto;filter:none}
+
+/* 2026-12-08: dikey duyuru afişleri (4:5), doğal oranında */
+.bbody-fig.bfig-poster{max-width:520px;margin-left:auto;margin-right:auto}
+.bbody-fig.bfig-poster img{filter:none}

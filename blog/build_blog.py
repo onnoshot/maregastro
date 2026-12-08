@@ -83,6 +83,7 @@ CATS = {
  "kurumsal":"Kurumsal Etkinlik","vejetaryen":"Özel Diyet",
  "dogumgunu":"Doğum Günü","sosyal":"Arkadaş Buluşması","hikaye":"Hikayemiz",
  "date":"Date & Buluşma",
+ "yilbasi":"Yılbaşı",
 }
 
 POSTS = [
@@ -3442,6 +3443,9 @@ for _p in POSTS:
     if _p["slug"] in _ADD_FAQ4:
         _p["faq"] = list(_p["faq"]) + _ADD_FAQ4[_p["slug"]]
 
+# 2026-12-08 Yılbaşı 2027 kümesi: 10 yeni yazı (blog/posts_yilbasi.py)
+from posts_yilbasi import YILBASI_POSTS, HUB_UPDATE as _YB_HUB
+POSTS += YILBASI_POSTS
 BY_SLUG = {p["slug"]:p for p in POSTS}
 # 2026-10-24 GEO/AEO yenilemesi: en çok trafik alan 5 yazının güncel içeriği (blog/posts_refresh.py)
 from posts_refresh import REFRESH_TR
@@ -3469,6 +3473,13 @@ for _r in REFRESH_TR3:
             _body = _body[:_at] + list(_secs) + _body[_at:]
     _p["body"] = _body
     _p["faq"] = list(_p["faq"]) + [f for f in _fa if f[0] not in {q for q, _ in _p["faq"]}]
+# 2026-12-08: mevcut yılbaşı yazısı 2027 menüsü ve yeni kümeye bağlantılarla güncellendi (posts_yilbasi.HUB_UPDATE)
+_r = dict(_YB_HUB); _p = BY_SLUG[_r["slug"]]
+_top = _r.pop("insert_top", []); _fr = _r.pop("faq_replace", {})
+_p.update(_r)
+if not any(h == _top[0][0] for h, _ in _p["body"]):
+    _p["body"] = list(_top) + list(_p["body"])
+_p["faq"] = [(q, _fr.get(q, a)) for q, a in _p["faq"]]
 def strip_tags(s): return re.sub(r"<[^>]+>","",s)
 def iso(d): return d  # already YYYY-MM-DD
 def tr_date(d):
