@@ -14,10 +14,11 @@ MENU_TABLE = table(["Course", "Dishes"], [
     ["Dessert", "Kabak Tatlısı (candied pumpkin; tahini, walnut, clotted cream)"],
     ["Unlimited drinks", "Tekirdağ Altın Serisi rakı, red wine, white wine"],
     ["After dinner", "Fruit platter and nuts"],
+    ["Music", "Live music"],
     ["Price", "7,500 TL per person"],
 ])
-PRICE_NOTE = ("The New Year's Eve menu is <strong>7,500 TL per person</strong>; unlimited rakı and wine are included in that price. The restaurant shares the start time and "
-              "the programme for the night when you book. Reservations: %s (%s)." % (L(TEL_HREF, TEL), ext(WA, "WhatsApp")))
+PRICE_NOTE = ("The New Year's Eve menu is <strong>7,500 TL per person</strong>; unlimited rakı and wine are included in that price. There is <strong>live music</strong> on the night. The restaurant shares the start time and "
+              "the details of the programme when you book. Reservations: %s (%s)." % (L(TEL_HREF, TEL), ext(WA, "WhatsApp")))
 DIDI_OFFER = table(["Room", "Key feature", "3 nights (31 December–2 January), 2 guests"], [
     ["Superior Room", "Double bed, French balcony", "20,000 TL"],
     ["Junior Suite", "King bed, fireplace, sitting area", "25,000 TL"],
@@ -29,7 +30,7 @@ DIDI_NOTE = ("The figures in the table are from the <strong>“3 Nights for the 
 DIDI_SHORT = ("%s, in the same garden, has announced a <strong>three nights for the price of two</strong> offer for New Year: the nights of 31 December, 1 and 2 January, "
               "three nights with breakfast, from 20,000 TL for two; the Junior Suite and King Suite rooms have a fireplace." % ext(DIDIW, "Didi Otel"))
 COMP_TABLE = table(["Venue", "Type", "Announced programme", "Stay required?", "Announced price"], [
-    ["Mare Gastro (in the garden of Didi Otel)", "Fine dining restaurant", "Four-course New Year's Eve menu, unlimited rakı and wine", "No; you can stay at Didi Otel if you wish", "7,500 TL per person (food and drink only)"],
+    ["Mare Gastro (in the garden of Didi Otel)", "Fine dining restaurant", "Four-course New Year's Eve menu, unlimited rakı and wine, live music", "No; you can stay at Didi Otel if you wish", "7,500 TL per person (food and drink only)"],
     ["NG Sapanca", "Hotel", "Gala with Grup Karnaval (20:00–00:00), unlimited local drinks; ages 12 and over", "Yes, 3 nights", "From 50,000 TL per person in a double room"],
     ["NG Enjoy Sapanca", "Hotel", "Muazzez Ersoy concert and gala dinner", "Package with accommodation", "100,000–276,000 TL for 3 nights (according to the news report)"],
     ["Elite World Grand Sapanca", "Hotel", "Derya Bedavacı concert, gala with unlimited drinks; under-13s not admitted to the hall", "Yes, a room booking is required", "Around the 200,000 TL mark on average (according to the news report)"],
@@ -312,7 +313,7 @@ POSTS = {
    [table(["Model", "Pros", "Cons"], [
      ["Big hotel gala", "Artist, stage, the energy of a crowd", "A crowded hall, loud music; hard to talk just the two of you"],
      ["Bungalow or villa", "Just the two of you, your own space", "Food and service are down to you"],
-     ["Restaurant table + hotel room", "Service is taken care of, the table is for two, the room is close", "The stage programme is limited"],
+     ["Restaurant table + hotel room", "Service is taken care of, the table is for two, the room is close", "Live music, but no big stage show"],
     ]),
     "If you want to spend the last night of the year able to hear each other, the third model stands out. Its equivalent in Sapanca is Didi Otel, with Mare Gastro in its garden."]),
   ("An Hour-by-Hour 31 December Plan for Two",

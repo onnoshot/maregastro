@@ -8,7 +8,7 @@ olmayan, "yalnızca yılbaşı yemeği" aramalarına cevap veren sayfa yok; küm
 Yalnızca doğrulanmış bilgiler:
 - Mare Gastro yılbaşı duyurusu (outputs/mare-yilbasi-2027/src/build.py): 31 Aralık, menü, sınırsız içecek
   (Tekirdağ Altın Serisi rakı, kırmızı/beyaz şarap), meyve tabağı + çerez, "diğer alkollü içecekler ücrete tabidir",
-  sınırlı masa. Fiyat kişi başı 7.500 TL (kullanıcı 2026-12-08). Başlangıç saati ve müzik programı DUYURULMADI — yazılmaz.
+  sınırlı masa. Fiyat kişi başı 7.500 TL (kullanıcı 2026-12-08). Canlı müzik VAR (kullanıcı 2026-12-08); başlangıç saati ve sanatçı adı verilmedi, yazılmaz.
 - Didi Otel yılbaşı kampanyası (kullanıcı teyidi 2026-12-08): 2 gece fiyatına 3 gece, kahvaltı dahil,
   31 Aralık, 1 ve 2 Ocak geceleri; 3 gece Superior 20.000 / Junior Suit 25.000 / King Suit 35.000 TL.
 - Rakip programları: nghotels.com.tr (resmi), yilbasiprogramlari.com, haberlisin.com (12.11.2026) — kaynak linkli.
@@ -67,10 +67,11 @@ MENU_TABLE = table(["Aşama", "Tabaklar"], [
     ["Tatlı", "Kabak Tatlısı (tahin, ceviz, kaymak)"],
     ["Sınırsız içecek", "Tekirdağ Altın Serisi rakı, kırmızı şarap, beyaz şarap"],
     ["Yemekten sonra", "Meyve tabağı ve çerez servisi"],
+    ["Müzik", "Canlı müzik"],
     ["Fiyat", "Kişi başı 7.500 TL"],
 ])
-FIYAT_NOT = ("Yılbaşı menüsü <strong>kişi başı 7.500 TL</strong>; sınırsız rakı ve şarap bu ücrete dahil. Başlangıç saatini ve gecenin "
-             "programını restoran rezervasyon sırasında paylaşıyor. Rezervasyon hattı: %s (%s)." % (L("tel:+905323540888", TEL), ext(WA, "WhatsApp")))
+FIYAT_NOT = ("Yılbaşı menüsü <strong>kişi başı 7.500 TL</strong>; sınırsız rakı ve şarap bu ücrete dahil. Gecede <strong>canlı müzik</strong> var. Başlangıç saatini ve "
+             "programın ayrıntılarını restoran rezervasyon sırasında paylaşıyor. Rezervasyon hattı: %s (%s)." % (L("tel:+905323540888", TEL), ext(WA, "WhatsApp")))
 DIDI_KAMPANYA = table(["Oda", "Öne çıkan özellik", "3 gece (31 Aralık–2 Ocak), 2 kişi"], [
     ["Superior Oda", "Çift kişilik yatak, Fransız balkon", "20.000 TL"],
     ["Junior Suit", "King yatak, şömine, oturma köşesi", "25.000 TL"],
@@ -82,7 +83,7 @@ DIDI_NOT = ("Tablodaki rakamlar Didi Otel'in Aralık 2026'da duyurduğu <strong>
 DIDI_KISA = ("Aynı bahçedeki %s yılbaşı için <strong>2 gece fiyatına 3 gece</strong> kampanyası duyurdu: 31 Aralık, 1 ve 2 Ocak geceleri, kahvaltı dahil 3 gece, "
              "2 kişi için 20.000 TL'den başlıyor; Junior Suit ve King Suit odalarda şömine var." % ext(DIDIW, "Didi Otel"))
 RAKIP_TABLE = table(["Mekan", "Tür", "Duyurulan program", "Konaklama şartı", "Duyurulan fiyat"], [
-    ["Mare Gastro (Didi Otel bahçesi)", "Fine dining restoran", "4 aşamalı yılbaşı menüsü, sınırsız rakı ve şarap", "Yok; isteyen Didi Otel'de kalır", "Kişi başı 7.500 TL (yalnızca yemek ve içecek)"],
+    ["Mare Gastro (Didi Otel bahçesi)", "Fine dining restoran", "4 aşamalı yılbaşı menüsü, sınırsız rakı ve şarap, canlı müzik", "Yok; isteyen Didi Otel'de kalır", "Kişi başı 7.500 TL (yalnızca yemek ve içecek)"],
     ["NG Sapanca", "Otel", "Grup Karnaval ile gala (20:00–00:00), limitsiz yerli içecek; 12 yaş ve üzeri", "Var, 3 gece", "Çift kişilik odada kişi başı 50.000 TL'den başlayan"],
     ["NG Enjoy Sapanca", "Otel", "Muazzez Ersoy konseri ve gala yemeği", "Konaklamalı paket", "3 gece 100–276 bin TL (habere göre)"],
     ["Elite World Grand Sapanca", "Otel", "Derya Bedavacı konseri, limitsiz içecekli gala; salona 13 yaş altı alınmıyor", "Var, oda rezervasyonu şart", "Ortalama 200 bin TL bandı (habere göre)"],
@@ -355,7 +356,7 @@ YILBASI_POSTS = [
    [table(["Model", "Artısı", "Eksisi"], [
      ["Büyük otel galası", "Sanatçı, sahne, kalabalık enerji", "Kalabalık salon, yüksek ses; baş başa konuşmak zor"],
      ["Bungalov ya da villa", "Baş başa, kendi alanınız", "Yemek ve servis size kalır"],
-     ["Restoran sofrası + otel odası", "Servis hazır, sofra iki kişilik, oda yakın", "Sahne programı sınırlı"],
+     ["Restoran sofrası + otel odası", "Servis hazır, sofra iki kişilik, oda yakın", "Canlı müzik var; büyük sahne şovu yok"],
     ]),
     "Yılın son gecesini birbirinizi duyarak geçirmek istiyorsanız üçüncü model öne çıkıyor. Bunun Sapanca'daki karşılığı, Didi Otel ile bahçesindeki Mare Gastro."]),
   ("Saat Saat İki Kişilik 31 Aralık Planı",
