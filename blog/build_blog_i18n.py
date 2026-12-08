@@ -55,6 +55,7 @@ CATS = {
  "raki":{"en":"Rakı & Fish","ar":"راكي وسمك","ru":"Раки и рыба"},
  "gece":{"en":"Open Late","ar":"مفتوح ليلًا","ru":"Открыто допоздна"},
  "date":{"en":"Date Night","ar":"موعد غرامي","ru":"Свидание"},
+ "yilbasi":{"en":"New Year's Eve","ar":"رأس السنة","ru":"Новый год"},
 }
 
 NAV_LABELS = {
@@ -391,7 +392,7 @@ REL_MAP = {
  "sapanca-yildonumu-yemegi": ["sapanca-ozel-gun-kutlama","sapanca-dogum-gunu-nerede-kutlanir","sapanca-romantik-aksam-yemegi"],
  "sapanca-gol-manzarali-kahvalti": ["didi-otel-restoran","sapancada-ne-yenir","sapanca-gun-batimi-restoran"],
  "sapanca-kis-restoran": ["sapanca-yilbasi-yemegi","sapanca-yazin-acik-hava-restoran","sapanca-luks-restoran"],
- "sapanca-yilbasi-yemegi": ["sapanca-kis-restoran","sapanca-romantik-aksam-yemegi","sapanca-luks-restoran"],
+ "sapanca-yilbasi-yemegi": ["mare-gastro-yilbasi-menusu-2027","sapanca-yilbasi-mekanlari-2027","sapanca-konaklamasiz-yilbasi-yemegi"],
  "sapanca-raki-balik": ["sapanca-deniz-urunleri","sapanca-gece-acik-restoran","sapancada-ne-yenir"],
  "sapanca-gece-acik-restoran": ["sapanca-raki-balik","sapanca-deniz-urunleri","didi-otel-restoran"],
  "sapanca-ozel-gun-kutlama": ["sapanca-dogum-gunu-nerede-kutlanir","sapanca-yildonumu-yemegi","sapanca-evlilik-teklifi"],
@@ -433,6 +434,17 @@ REL_MAP = {
  "sapanca-canli-muzik-mekanlari": ["sapanca-alkollu-restoran","sapanca-gece-acik-restoran","sapanca-raki-balik"],
  "mare-gastro-imza-tabaklar-nasil-hazirlaniyor": ["sef-dogan-anapa-kimdir","sef-dogan-anapa","sapanca-deniz-urunleri"],
  "mare-gastro-google-yorumlari": ["sapanca-yildonumu-icin-en-iyi-mekan","sapanca-en-iyi-dogum-gunu-mekanlari","sef-dogan-anapa-kimdir"],
+ # 2026-12-08 Yılbaşı 2027 kümesi (posts_yilbasi_{en,ar,ru}.py)
+ "sapanca-yilbasi-mekanlari-2027": ["mare-gastro-yilbasi-menusu-2027","sapanca-konaklamasiz-yilbasi-yemegi","sapanca-yilbasi-konaklama-ve-yemek"],
+ "mare-gastro-yilbasi-menusu-2027": ["sapanca-yilbasi-mekanlari-2027","yilbasi-fix-menu-sinirsiz-icecek-rehberi","sapanca-konaklamasiz-yilbasi-yemegi"],
+ "sapanca-konaklamasiz-yilbasi-yemegi": ["sapanca-yilbasi-mekanlari-2027","mare-gastro-yilbasi-menusu-2027","sapanca-yilbasi-yemegi"],
+ "istanbula-yakin-yilbasi-nerede-kutlanir": ["sapanca-yilbasi-mekanlari-2027","sapanca-yilbasi-tatili-3-gunluk-plan","sapanca-yilbasinda-kar-yagar-mi"],
+ "sevgiliyle-yilbasi-sapanca": ["mare-gastro-yilbasi-menusu-2027","sapanca-yilbasi-konaklama-ve-yemek","sapanca-sevgiliyle-yemek-ve-konaklama"],
+ "yilbasi-fix-menu-sinirsiz-icecek-rehberi": ["mare-gastro-yilbasi-menusu-2027","sapanca-yilbasi-mekanlari-2027","sapanca-alkollu-restoran"],
+ "sapanca-yilbasi-konaklama-ve-yemek": ["sapanca-yilbasi-mekanlari-2027","sevgiliyle-yilbasi-sapanca","didi-otel-restoran"],
+ "sapanca-yilbasi-tatili-3-gunluk-plan": ["istanbula-yakin-yilbasi-nerede-kutlanir","sapanca-yilbasi-konaklama-ve-yemek","sapanca-hafta-sonu-rotasi"],
+ "sapanca-yilbasinda-kar-yagar-mi": ["sapanca-yilbasi-tatili-3-gunluk-plan","sapanca-kis-restoran","istanbula-yakin-yilbasi-nerede-kutlanir"],
+ "sapanca-yeni-yil-kahvaltisi-1-ocak": ["sapanca-gol-manzarali-kahvalti","sapanca-yilbasi-tatili-3-gunluk-plan","sapanca-yilbasi-konaklama-ve-yemek"],
 }
 
 def run(posts_by_slug):

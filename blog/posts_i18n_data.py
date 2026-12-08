@@ -5063,3 +5063,10 @@ from posts_i18n_extra import EXTRA as _EXTRA
 for _slug, _per in _EXTRA.items():
     assert set(_per) == {"en", "ar", "ru"}, (_slug, sorted(_per))
     POSTS[_slug] = _per
+
+# 2026-12-08: New Year 2027 cluster (blog/posts_yilbasi_{en,ar,ru}.py) + refreshed sapanca-yilbasi-yemegi
+import posts_yilbasi_en, posts_yilbasi_ar, posts_yilbasi_ru
+for _mod in (posts_yilbasi_en, posts_yilbasi_ar, posts_yilbasi_ru):
+    for _slug, _data in _mod.POSTS.items():
+        POSTS.setdefault(_slug, {})[_mod.LANG] = _data
+    POSTS["sapanca-yilbasi-yemegi"][_mod.LANG] = _mod.HUB
