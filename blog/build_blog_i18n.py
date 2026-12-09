@@ -192,7 +192,7 @@ def schema_graph(lang, p, slug):
       {"@type":"ListItem","position":3,"name":strip_tags(p["h1"]),"item":url}]}
     faq = {"@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in p["faq"]]}
-    return json.dumps({"@context":"https://schema.org","@graph":[blog, crumb, faq]}, ensure_ascii=False, indent=1)
+    return json.dumps({"@context":"https://schema.org","@graph":[blog, crumb, faq] + p.get("video_objects", [])}, ensure_ascii=False, indent=1)
 
 PAGE = """<!DOCTYPE html>
 <html lang="{htmllang}"{dir}>

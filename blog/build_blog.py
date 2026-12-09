@@ -3576,7 +3576,7 @@ def schema_graph(p):
       {"@type":"ListItem","position":3,"name":strip_tags(p["h1"]),"item":url}]}
     faq={"@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p["faq"]]}
-    graph=[blog,crumb,faq]+[video_schema(v) for v in p.get("videos",[])]
+    graph=[blog,crumb,faq]+[video_schema(v) for v in p.get("videos",[])]+p.get("video_objects",[])
     return json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False,indent=1)
 
 PAGE = """<!DOCTYPE html>

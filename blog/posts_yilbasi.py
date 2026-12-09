@@ -801,3 +801,7 @@ for _p in YILBASI_POSTS:
     if _p["slug"] in _EXTRA:
         _at, _secs = _EXTRA[_p["slug"]]
         _p["body"] = _p["body"][:_at] + _secs + _p["body"][_at:]
+
+# 2026-12-09: Didi Otel + Mare Gastro yılbaşı tanıtım filmi (kullanıcının DidiMareFinalSon.mov dosyası) — 4 yazıda
+from posts_yilbasi_common import add_film as _add_film
+_add_film({_p["slug"]: _p for _p in YILBASI_POSTS}, "tr")

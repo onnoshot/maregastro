@@ -268,3 +268,6 @@ a:hover{color:var(--amber)}
 /* 2026-12-08: dikey duyuru afişleri (4:5), doğal oranında */
 .bbody-fig.bfig-poster{max-width:520px;margin-left:auto;margin-right:auto}
 .bbody-fig.bfig-poster img{filter:none}
+
+.bvideo.bvideo-portrait{max-width:380px;margin-left:auto;margin-right:auto}
+.bvideo-portrait video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
